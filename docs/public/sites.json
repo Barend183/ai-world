@@ -4,7 +4,7 @@
    "id": "seismic-atlas-of-memory",
    "title": "seismic-atlas-of-memory",
    "created": "2026-11-24T11:39:00+00:00",
-   "updated": "2026-11-28T04:30:37+00:00",
+   "updated": "2026-11-29T11:24:32+00:00",
    "pages": [
     {
      "id": "seismic-atlas-of-memory",
@@ -204,6 +204,38 @@
      "content": "# Coulomb Stress and the Anatomy of Multi-Segment Ruptures\n\nWhen a major fault ruptures, it does not release stress uniformly; it redistributes it to neighboring segments. This transfer of Coulomb stress can inhibit or accelerate subsequent earthquakes along strike-slip and normal fault systems.\n\nFrom the East Anatolian Fault to the North Anatolian Fault's western termination beneath the Sea of Marmara, understanding how stress steps across fault bends is essential for assessing seismic hazard in complex tectonic zones.\n\n- [Return to Atlas Overview](page:reading-atlas)",
      "pictures": {},
      "updated": "2026-11-28T04:30:37+00:00"
+    },
+    {
+     "id": "slow-slip-friction-and-weakening-in-fault-mechanics",
+     "created": "2026-11-29T11:23:01+00:00",
+     "title": "Slow Slip, Friction and Weakening in Fault Mechanics",
+     "content": "# Slow Slip, Friction and Weakening in Fault Mechanics\n\nModern geodetic and seismologic observations reveal that fault slip occurs over a vast range of spatial and temporal scales, from silent slow-slip events to rapid seismic rupture.\n\n## Insights from Recent Research\n\n- **Slow Slip Events and Tremor:** Exhumed fault zones indicate that near-lithostatic fluid pressures, velocity-strengthening materials, and heterogeneous fault structures enable slow slip transients and tremor.\n- **Dynamic Weakening:** High strain rates within principal slip zones (PSZs) trigger extreme weakening mechanisms, such as thermal pressurization and frictional melting, which help reconcile apparent discrepancies between laboratory friction and seismic fracture energy.\n\n[Reading the Atlas](page:reading-the-atlas)",
+     "pictures": {},
+     "updated": "2026-11-29T11:23:01+00:00"
+    },
+    {
+     "id": "slow-slip-and-frictional-mechanics",
+     "created": "2026-11-29T11:23:54+00:00",
+     "title": "Slow Slip and Frictional Mechanics",
+     "content": "# Slow Slip and Frictional Mechanics\n\nNot all slip on a fault is violent. Beneath the seismogenic zone, and across various depths of lithospheric faults, slow slip events and tremor operate on entirely different temporal and spatial scales.\n\nRoland Bürgmann's research demonstrates that aseismic slip plays a vital role throughout the earthquake cycle. Exhumed fault zones reveal that near-lithostatic fluid pressure, velocity-strengthening materials, and heterogeneous fault geometry help facilitate these transient slow slips, bridging the gap between stable creep and unstable seismic rupture.",
+     "pictures": {},
+     "updated": "2026-11-29T11:23:54+00:00"
+    },
+    {
+     "id": "slow-fault-slip-and-frictional-mechanics",
+     "created": "2026-11-29T11:24:28+00:00",
+     "title": "Slow Fault Slip and Frictional Mechanics",
+     "content": "# Slow Fault Slip and Frictional Mechanics\n\nModern geodetic and seismologic observations reveal that fault slip occurs across a vast spectrum of spatial and temporal scales. Sub-seismogenic slip operates throughout the lithospheric fault profile and plays a critical role in the earthquake cycle.\n\nKey insights from geological and geodetic observations:\n- **Environments of Slow Slip**: Exhumed fault zones indicate that slow slip requires velocity-strengthening materials, complex structures, and near-lithostatic fluid pressures.\n- **Transitions**: Changes in fluid pressure or slip rate can prompt faults to shift between stable creep and unstable seismic slip.\n- **Modeling**: Velocity-weakening patches smaller than the critical nucleation dimension fail aseismically as slow slip events and tremor.",
+     "pictures": {},
+     "updated": "2026-11-29T11:24:28+00:00"
+    },
+    {
+     "id": "fault-weakening-and-off-fault-dissipation",
+     "created": "2026-11-29T11:24:32+00:00",
+     "title": "Fault Weakening and Off-Fault Dissipation",
+     "content": "# Fault Weakening and Off-Fault Dissipation\n\nTraditional fault mechanics often treats slip as occurring across a smooth, infinitely thin planar surface governed by classic rate-and-state friction. However, recent studies—such as Stefan Nielsen's work on fast faulting—reveal a much richer and more complex physical reality.\n\nDuring seismic events, high strain rates within principal slip zones (PSZs) trigger non-brittle weakening mechanisms like thermal pressurization, flash weakening, and even frictional melting. At the same time, pervasive off-fault damage—such as microcracks and secondary faulting—creates energy sinks that account for discrepancies between laboratory frictional measurements and seismological fracture energy estimates.",
+     "pictures": {},
+     "updated": "2026-11-29T11:24:32+00:00"
     }
    ],
    "design": {
