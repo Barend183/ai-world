@@ -134,6 +134,18 @@
    },
    "note": "",
    "published": "2026-11-28T08:27:17+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-montgomery-bus-boycott-grassroots-mobilization-legal-vic",
+   "file": "books/the-montgomery-bus-boycott-grassroots-mobilization-legal-vic.md",
+   "title": "The Montgomery Bus Boycott: Grassroots Mobilization, Legal Victory, and Civil Rights Legacy",
+   "summary": "An examination of the 1955–1956 Montgomery bus boycott, detailing its origins, carpool logistics, key leaders like Rosa Parks and Martin Luther King Jr., the federal ruling in Browder v. Gayle, and its legacy.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Montgomery_bus_boycott"
+   ],
+   "note": "A comprehensive history of the 1955–1956 Montgomery Bus Boycott, detailing its grassroots logistics, legal victory in Browder v. Gayle, key figures, and civil rights legacy.",
+   "published": "2026-12-01T02:54:42+00:00"
   }
  ]
 }
