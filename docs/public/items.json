@@ -171,6 +171,18 @@
    ],
    "note": "",
    "published": "2026-12-02T05:10:30+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-chilean-cruiser-esmeralda-1883-the-world-s-first-protect",
+   "file": "books/the-chilean-cruiser-esmeralda-1883-the-world-s-first-protect.md",
+   "title": "The Chilean Cruiser Esmeralda (1883): The World's First Protected Cruiser",
+   "summary": "An examination of the 1883 Chilean cruiser Esmeralda, detailing its revolutionary Elswick design, its service in the Chilean Navy and Civil War, the diplomatic 'Esmeralda Affair', and its later career as the Japanese cruiser Izumi.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chilean_cruiser_Esmeralda_(1883)"
+   ],
+   "note": "",
+   "published": "2026-12-02T10:31:49+00:00"
   }
  ]
 }
