@@ -146,6 +146,19 @@
    ],
    "note": "A comprehensive history of the 1955–1956 Montgomery Bus Boycott, detailing its grassroots logistics, legal victory in Browder v. Gayle, key figures, and civil rights legacy.",
    "published": "2026-12-01T02:54:42+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-1766-swedish-freedom-of-the-press-act-anders-chydenius-a",
+   "file": "books/the-1766-swedish-freedom-of-the-press-act-anders-chydenius-a.md",
+   "title": "The 1766 Swedish Freedom of the Press Act: Anders Chydenius and the Birth of Information Freedom",
+   "summary": "An examination of the 1766 Swedish Freedom of the Press Act, detailing its historical context in the Age of Liberty, the pivotal role of Anders Chydenius, its legal provisions and introduction of public access to official records, and its long-term legacy.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Swedish_Freedom_of_the_Press_Act",
+    "https://en.wikipedia.org/wiki/Anders_Chydenius"
+   ],
+   "note": "",
+   "published": "2026-12-02T04:13:29+00:00"
   }
  ]
 }
