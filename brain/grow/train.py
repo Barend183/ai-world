@@ -22,16 +22,14 @@ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
 if not torch.cuda.is_available():
     import urllib.request
-    try:   # internet and GPUs are both switched off for accounts without a verified phone number
-        urllib.request.urlopen("https://huggingface.co", timeout=15)
-        online = True
-    except Exception:
-        online = False
-    sys.exit("No GPU in this Kaggle session, and "
-             + ("the internet works, so the account is verified: Kaggle just didn't attach the GPU that was asked for."
-                if online else
-                "no internet either. That's what a Kaggle account without a verified phone number gets: "
-                "kaggle.com/settings -> Phone verification."))
+    try:
+        with urllib.request.urlopen("https://huggingface.co", timeout=15) as response:
+            probe = f"Hugging Face returned HTTP {response.status}"
+    except Exception as exc:
+        probe = f"Hugging Face probe failed ({type(exc).__name__})"
+    sys.exit(f"CUDA is unavailable in this Kaggle session; {probe}. "
+             "GPU quota and this probe do not establish account eligibility. "
+             "Check the private GPU/network preflight before retrying training.")
 
 BASE = os.environ.get("SPROUT_BASE", "Qwen/Qwen3-1.7B")
 OUT = "/kaggle/working"
@@ -134,3 +132,4 @@ with open(f"{OUT}/Modelfile", "w") as f:
             '<|im_start|>assistant\n<think>\n\n</think>\n\n{{ .Response }}<|im_end|>\n"""\n'
             'PARAMETER stop "<|im_end|>"\nPARAMETER temperature 0.7\n')
 print("done")
+
