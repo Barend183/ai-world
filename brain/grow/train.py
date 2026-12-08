@@ -36,12 +36,32 @@ OUT = "/kaggle/working"
 MAX_LEN = 3072
 random.seed(7)
 
+def _lesson_input(ex):
+    """Exact chat input; alternative answers must not cross the split."""
+    return tuple((m["role"], m["content"]) for m in ex["messages"][:2])
+
+
+def _split_lessons(examples, seed=7):
+    """Preserve training weights and give each held input one vote."""
+    groups = {}
+    for ex in examples:
+        groups.setdefault(_lesson_input(ex), []).append(ex)
+    keys = list(groups)
+    random.Random(seed).shuffle(keys)
+    n_held = max(20, len(keys) // 20)
+    if len(keys) - n_held < 20:
+        raise ValueError("Need at least 20 distinct inputs on each side of the Grow split")
+    held = [groups[key][0] for key in keys[:n_held]]
+    train = [ex for key in keys[n_held:] for ex in groups[key]]
+    return train, held, len(keys) - n_held
+
+
 src = glob.glob("/kaggle/input/**/lessons.jsonl", recursive=True)[0]
-examples = [json.loads(line) for line in open(src, encoding="utf-8") if line.strip()]
-random.shuffle(examples)
-held = examples[: max(20, len(examples) // 20)]
-train = examples[len(held):]
-print(f"{len(train)} lessons to learn from, {len(held)} kept aside for the test")
+with open(src, encoding="utf-8") as lessons:
+    examples = [json.loads(line) for line in lessons if line.strip()]
+train, held, unique_train = _split_lessons(examples)
+print(f"{len(train)} training rows ({unique_train} distinct inputs), "
+      f"{len(held)} distinct held-out inputs", flush=True)
 
 tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float16, device_map="cuda")
