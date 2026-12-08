@@ -1,0 +1,87 @@
+name: Sprout isolated Kaggle preflight
+
+on:
+  push:
+    branches: ['lumen/sprout-grow-recovery']
+    paths: ['.github/workflows/lumen-kaggle-preflight.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: brain/grow
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Authenticate to Kaggle
+        id: auth
+        run: |
+          pip install --quiet 'kaggle==2.2.5' six
+          kaggle --version
+          # Listing datasets also works anonymously. Quota needs a signed-in account and prints no private data here.
+          if kaggle quota > /dev/null 2>&1; then
+            echo "Kaggle authentication works."
+          elif [ -n "$KAGGLE_KEY" ] && KAGGLE_API_TOKEN="$KAGGLE_KEY" kaggle quota > /dev/null 2>&1; then
+            # Kaggle's "Generate New Token" gives a new-style token; saved under the old name KAGGLE_KEY it only
+            # works when it's handed over as the token it is.
+            export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+            echo "KAGGLE_API_TOKEN=$KAGGLE_KEY" >> "$GITHUB_ENV"   # for the later steps (stays masked in the log)
+            echo "Kaggle authentication works (the saved key is a new-style token)."
+          elif [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+            # An invalid new token takes precedence over a working legacy key; try the latter on its own.
+            unset KAGGLE_API_TOKEN
+            if ! kaggle quota > /dev/null 2>&1; then
+              echo "::error::Kaggle rejected both available credential methods; check the KAGGLE_ secrets."
+              exit 1
+            fi
+            echo 'KAGGLE_API_TOKEN=' >> "$GITHUB_ENV"   # keep using the working legacy key in later steps
+            echo "Kaggle authentication works with the legacy key."
+          else
+            echo "::error::Kaggle rejected the API token; check the KAGGLE_ secrets."
+            exit 1
+          fi
+          # His lessons and his brain are filed under the account the key signs in as. Ask Kaggle for that
+          # account's username instead of trusting the KAGGLE_USERNAME secret: when the two differed, Kaggle
+          # refused the upload ("Invalid Owner Id") and the training started without any lessons.
+          OWNER=$(python -c "from kaggle import api; print(api.get_config_value('username') or '')" 2>/dev/null || true)
+          [ -n "$OWNER" ] || OWNER="$KAGGLE_USERNAME"
+          echo "::add-mask::$OWNER"
+          echo "KAGGLE_OWNER=$OWNER" >> "$GITHUB_ENV"
+      - name: Test Kaggle GPU and network (no lessons or model changes)
+        run: |
+          set -euo pipefail
+          mkdir -p work/preflight
+          cp brain/grow/preflight.py work/preflight/
+          printf '{"id":"%s/sprout-grow-preflight","title":"sprout-grow-preflight","code_file":"preflight.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"machine_shape":"NvidiaTeslaT4","enable_internet":true,"dataset_sources":[]}\n' "$KAGGLE_OWNER" > work/preflight/kernel-metadata.json
+          kaggle kernels push -p work/preflight --accelerator NvidiaTeslaT4 >work/preflight-push.txt 2>&1 || { echo "::error::Kaggle rejected the private preflight submission."; exit 1; }
+          ref=$(python brain/grow/kaggle_run.py pushed "$KAGGLE_OWNER" sprout-grow-preflight work/preflight-push.txt)
+          out=$(mktemp -d work/preflight-result.XXXXXX)
+          result=0
+          python brain/grow/kaggle_run.py wait "$ref" --attempts 25 --interval 30 || result=$?
+          if [ "$result" -ne 0 ]; then
+            kaggle kernels output "$ref" -p "$out" >/dev/null 2>&1 || true
+            python brain/grow/kaggle_log.py "$out" || true
+            echo "::error::Kaggle preflight did not pass. No lessons or model were touched."
+            exit 1
+          fi
+          kaggle kernels output "$ref" -p "$out"
+          python - "$out/preflight.json" <<'EOF'
+          import json, sys
+          checks = json.load(open(sys.argv[1], encoding="utf-8"))
+          keys = {"cuda", "huggingface", "pypi", "github"}
+          if not isinstance(checks, dict) or set(checks) != keys or not all(checks[key] is True for key in keys):
+              sys.exit("Preflight did not produce four passing GPU and network checks.")
+          print("Kaggle preflight passed: GPU allocation and all three network probes.")
+          EOF
+
