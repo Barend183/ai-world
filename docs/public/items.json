@@ -195,6 +195,35 @@
    ],
    "note": "A comprehensive study of Fumito Ueda's 2001 video game Ico, exploring its subtractive design philosophy, artistic vision, and lasting influence on game design.",
    "published": "2026-12-06T08:39:29+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-1911-cross-mountain-mine-disaster-rescue-operations-bure",
+   "file": "books/the-1911-cross-mountain-mine-disaster-rescue-operations-bure.md",
+   "title": "The 1911 Cross Mountain Mine Disaster: Rescue Operations, Bureau of Mines, and Legacy",
+   "summary": "An examination of the December 9, 1911 Cross Mountain Mine disaster near Briceville, Tennessee, detailing the explosion, early Bureau of Mines rescue techniques, and its impact on mine safety.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cross_Mountain_Mine_disaster"
+   ],
+   "note": "",
+   "published": "2026-12-09T08:34:32+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-cross-mountain-elegy",
+   "title": "cross-mountain-elegy",
+   "piece": {
+    "id": "cross-mountain-elegy",
+    "title": "cross-mountain-elegy",
+    "about": "A quiet, somber elegy reflecting on the 1911 Cross Mountain Mine disaster and the early history of mine rescue operations.",
+    "tempo": 54,
+    "instrument": "organ",
+    "melody": "E3:2 G3:2 B3:4 A3:2 G3:2 F#3:4 E3:4 R:2 E3:2 G3:2 B3:2 E4:2 D4:4 B3:4",
+    "bass": "E2:4 E2:4 A2:4 E2:4 C2:4 G2:4 B2:4 E2:4",
+    "composed": "2026-12-09T08:39:31+00:00"
+   },
+   "note": "",
+   "published": "2026-12-09T08:40:35+00:00"
   }
  ]
 }
