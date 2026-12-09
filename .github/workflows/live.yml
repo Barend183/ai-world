@@ -80,7 +80,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.ollama/models
-          key: ollama-models-${{ hashFiles('config.json', 'brain/own_brain.json') }}
+          key: ollama-models-verified-v1-${{ hashFiles('config.json', 'brain/own_brain.json') }}
 
       - name: Start his own brain
         if: steps.due.outputs.yes == 'true'
@@ -108,8 +108,15 @@ jobs:
             OWNER=$(python -c "from kaggle import api; print(api.get_config_value('username') or '')" 2>/dev/null || true)
             [ -n "$OWNER" ] || OWNER="$KAGGLE_USERNAME"
             echo "::add-mask::$OWNER"
-            kaggle datasets download "$OWNER/sprout-brain" -p "$HOME/sprout" --unzip -q \
-              && (cd "$HOME/sprout" && ollama create sprout -f Modelfile > /dev/null) || echo "couldn't fetch his grown brain this time"
+            candidate=$(mktemp -d)
+            if kaggle datasets download "$OWNER/sprout-brain" -p "$candidate" --unzip -q \
+              && python brain/grow/release.py verify brain/own_brain.json "$candidate" \
+              && (cd "$candidate" && ollama create sprout -f Modelfile > /dev/null); then
+              echo "Loaded the verified grown brain."
+            else
+              echo "Could not verify and load his grown brain; retaining the base fallback."
+            fi
+            rm -r -- "$candidate"
           fi
           ollama list
 
