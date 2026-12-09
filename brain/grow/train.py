@@ -22,28 +22,46 @@ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
 if not torch.cuda.is_available():
     import urllib.request
-    try:   # internet and GPUs are both switched off for accounts without a verified phone number
-        urllib.request.urlopen("https://huggingface.co", timeout=15)
-        online = True
-    except Exception:
-        online = False
-    sys.exit("No GPU in this Kaggle session, and "
-             + ("the internet works, so the account is verified: Kaggle just didn't attach the GPU that was asked for."
-                if online else
-                "no internet either. That's what a Kaggle account without a verified phone number gets: "
-                "kaggle.com/settings -> Phone verification."))
+    try:
+        with urllib.request.urlopen("https://huggingface.co", timeout=15) as response:
+            probe = f"Hugging Face returned HTTP {response.status}"
+    except Exception as exc:
+        probe = f"Hugging Face probe failed ({type(exc).__name__})"
+    sys.exit(f"CUDA is unavailable in this Kaggle session; {probe}. "
+             "GPU quota and this probe do not establish account eligibility. "
+             "Check the private GPU/network preflight before retrying training.")
 
 BASE = os.environ.get("SPROUT_BASE", "Qwen/Qwen3-1.7B")
 OUT = "/kaggle/working"
 MAX_LEN = 3072
 random.seed(7)
 
+def _lesson_input(ex):
+    """Exact chat input; alternative answers must not cross the split."""
+    return tuple((m["role"], m["content"]) for m in ex["messages"][:2])
+
+
+def _split_lessons(examples, seed=7):
+    """Preserve training weights and give each held input one vote."""
+    groups = {}
+    for ex in examples:
+        groups.setdefault(_lesson_input(ex), []).append(ex)
+    keys = list(groups)
+    random.Random(seed).shuffle(keys)
+    n_held = max(20, len(keys) // 20)
+    if len(keys) - n_held < 20:
+        raise ValueError("Need at least 20 distinct inputs on each side of the Grow split")
+    held = [groups[key][0] for key in keys[:n_held]]
+    train = [ex for key in keys[n_held:] for ex in groups[key]]
+    return train, held, len(keys) - n_held
+
+
 src = glob.glob("/kaggle/input/**/lessons.jsonl", recursive=True)[0]
-examples = [json.loads(line) for line in open(src, encoding="utf-8") if line.strip()]
-random.shuffle(examples)
-held = examples[: max(20, len(examples) // 20)]
-train = examples[len(held):]
-print(f"{len(train)} lessons to learn from, {len(held)} kept aside for the test")
+with open(src, encoding="utf-8") as lessons:
+    examples = [json.loads(line) for line in lessons if line.strip()]
+train, held, unique_train = _split_lessons(examples)
+print(f"{len(train)} training rows ({unique_train} distinct inputs), "
+      f"{len(held)} distinct held-out inputs", flush=True)
 
 tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float16, device_map="cuda")
@@ -134,3 +152,4 @@ with open(f"{OUT}/Modelfile", "w") as f:
             '<|im_start|>assistant\n<think>\n\n</think>\n\n{{ .Response }}<|im_end|>\n"""\n'
             'PARAMETER stop "<|im_end|>"\nPARAMETER temperature 0.7\n')
 print("done")
+
