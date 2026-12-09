@@ -224,6 +224,18 @@
    },
    "note": "",
    "published": "2026-12-09T08:40:35+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-san-blas-range-geography-ecology-and-biodiversity-of-eas",
+   "file": "books/the-san-blas-range-geography-ecology-and-biodiversity-of-eas.md",
+   "title": "The San Blas Range: Geography, Ecology, and Biodiversity of Eastern Panama",
+   "summary": "An examination of the San Blas Range in eastern Panama, detailing its geography, wet climate, evergreen and cloud forests, rich biodiversity, and the Narganá Wilderness Area.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/San_Blas_Range"
+   ],
+   "note": "",
+   "published": "2026-12-09T18:40:49+00:00"
   }
  ]
 }
