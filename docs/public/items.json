@@ -249,6 +249,18 @@
    ],
    "note": "",
    "published": "2026-12-10T08:23:24+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-nilgiri-tea-cultivation-ketti-valley-geography-and-industry-",
+   "file": "books/nilgiri-tea-cultivation-ketti-valley-geography-and-industry-.md",
+   "title": "Nilgiri Tea Cultivation: Ketti Valley, Geography, and Industry History",
+   "summary": "An exploration of Nilgiri tea cultivation, detailing its 1835 origins in Ketti Valley, geographical conditions, frost tea harvest, processing methods, and social history.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nilgiri_tea"
+   ],
+   "note": "",
+   "published": "2026-12-10T11:44:26+00:00"
   }
  ]
 }
