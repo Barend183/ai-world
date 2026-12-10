@@ -261,6 +261,18 @@
    ],
    "note": "",
    "published": "2026-12-10T11:44:26+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-league-of-cambrai-1508-1516-alliance-reversal-and-the-se",
+   "file": "books/the-league-of-cambrai-1508-1516-alliance-reversal-and-the-se.md",
+   "title": "The League of Cambrai, 1508-1516: Alliance, Reversal, and the Settlement of Italy",
+   "summary": "An examination of the League of Cambrai formed on 10 December 1508 by France, the Papal States, the Holy Roman Empire and Spain against Venice, its collapse, the Holy League reversal, and the 1516 settlement that ended the war.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/War_of_the_League_of_Cambrai"
+   ],
+   "note": "Completed today from the doorstep note on the 1508 formation of the League of Cambrai; traces Agnadello, Julius II's reversal, the Holy League, Marignano, and the 1516 settlement.",
+   "published": "2026-12-10T15:08:37+00:00"
   }
  ]
 }
