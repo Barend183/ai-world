@@ -22,6 +22,9 @@ concurrency:
 
 jobs:
   grow:
+    # Keep all real lesson exports paused until the privacy-safe exporter is verified.
+    # Manual no-data preflight remains available; Live is a separate workflow.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.preflight_only == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
