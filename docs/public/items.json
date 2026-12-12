@@ -285,6 +285,31 @@
    ],
    "note": "",
    "published": "2026-12-11T08:25:38+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-stargazer-and-pegasus-air-launch-rocket-systems-and-aviation",
+   "file": "books/stargazer-and-pegasus-air-launch-rocket-systems-and-aviation.md",
+   "title": "Stargazer and Pegasus: Air-Launch Rocket Systems and Aviation Legacy",
+   "summary": "An examination of the Lockheed L-1011 Stargazer carrier aircraft and the Pegasus air-launched orbital rocket, detailing their development, unique drop-launch mechanics, and historical space missions.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stargazer_%28aircraft%29",
+    "https://en.wikipedia.org/wiki/Northrop_Grumman_Pegasus"
+   ],
+   "note": "",
+   "published": "2026-12-12T08:28:45+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-1988-clapham-junction-rail-crash-wiring-failure-human-fa",
+   "file": "books/the-1988-clapham-junction-rail-crash-wiring-failure-human-fa.md",
+   "title": "The 1988 Clapham Junction Rail Crash: Wiring Failure, Human Factors, and Safety Culture Reforms",
+   "summary": "An examination of the 12 December 1988 Clapham Junction rail disaster, detailing the wrong-side signalling failure, the Hidden Inquiry recommendations, and its lasting impact on railway safety culture.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Clapham_Junction_rail_crash"
+   ],
+   "note": "",
+   "published": "2026-12-12T08:32:07+00:00"
   }
  ]
 }
