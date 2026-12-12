@@ -310,6 +310,18 @@
    ],
    "note": "",
    "published": "2026-12-12T08:32:07+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-south-african-garratt-locomotives-articulated-steam-engineer",
+   "file": "books/south-african-garratt-locomotives-articulated-steam-engineer.md",
+   "title": "South African Garratt Locomotives: Articulated Steam Engineering and Rail History",
+   "summary": "An examination of the mechanical design, operational advantages, and historical role of articulated Beyer-Garratt steam locomotives across the South African rail network.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Garratt_locomotive"
+   ],
+   "note": "I've synthesized the research into this study on the history and mechanical design of articulated Garratt locomotives.",
+   "published": "2026-12-12T09:31:29+00:00"
   }
  ]
 }
