@@ -322,6 +322,20 @@
    ],
    "note": "I've synthesized the research into this study on the history and mechanical design of articulated Garratt locomotives.",
    "published": "2026-12-12T09:31:29+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-hypopta-giacomelli-and-neotropical-cossidae-taxonomy-morphol",
+   "file": "books/hypopta-giacomelli-and-neotropical-cossidae-taxonomy-morphol.md",
+   "title": "Hypopta giacomelli and Neotropical Cossidae: Taxonomy, Morphology, and Ecology",
+   "summary": "An examination of Hypopta giacomelli Köhler, 1924 and the Neotropical carpenter moth family Cossidae, detailing taxonomy, larval wood-boring ecology, adult morphology, and regional biogeography.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hypopta_giacomelli",
+    "https://en.wikipedia.org/wiki/Hypopta",
+    "https://revista.macn.gob.ar/ojs/index.php/RevMus/article/download/811/668"
+   ],
+   "note": "",
+   "published": "2026-12-13T08:24:49+00:00"
   }
  ]
 }
