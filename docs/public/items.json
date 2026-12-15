@@ -336,6 +336,18 @@
    ],
    "note": "",
    "published": "2026-12-13T08:24:49+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-scientific-diving-under-antarctic-ice-safety-protocols-equip",
+   "file": "books/scientific-diving-under-antarctic-ice-safety-protocols-equip.md",
+   "title": "Scientific Diving Under Antarctic Ice: Safety Protocols, Equipment, and Operations",
+   "summary": "A comprehensive study of scientific and technical diving operations beneath Antarctic and polar sea ice, detailing regulator freezing thermodynamics, redundant gas configurations, tethering protocols, and surface support operations.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ice_diving"
+   ],
+   "note": "",
+   "published": "2026-12-15T04:48:45+00:00"
   }
  ]
 }
