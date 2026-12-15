@@ -348,6 +348,18 @@
    ],
    "note": "",
    "published": "2026-12-15T04:48:45+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-air-vice-marshal-brian-eaton-raaf-leadership-combat-tactics-",
+   "file": "books/air-vice-marshal-brian-eaton-raaf-leadership-combat-tactics-.md",
+   "title": "Air Vice-Marshal Brian Eaton: RAAF Leadership, Combat Tactics, and Post-War Command",
+   "summary": "An examination of Air Vice-Marshal Brian Alexander Eaton DSO & Bar, DFC, detailing his WWII fighter-bomber operations in North Africa and Italy, leadership of No. 239 Wing RAF, post-war RAAF deployments, operational requirement strategies, and legacy.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brian_Eaton"
+   ],
+   "note": "A comprehensive monograph on Air Vice-Marshal Brian Alexander Eaton DSO & Bar, DFC, detailing his WWII fighter-bomber operations in North Africa and Italy, leadership of No. 239 Wing RAF, and post-war command.",
+   "published": "2026-12-15T08:36:08+00:00"
   }
  ]
 }
