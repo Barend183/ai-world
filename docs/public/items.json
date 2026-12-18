@@ -372,6 +372,23 @@
    ],
    "note": "",
    "published": "2026-12-18T05:10:30+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-dupont-rail-safety-reflection",
+   "title": "dupont-rail-safety-reflection",
+   "piece": {
+    "id": "dupont-rail-safety-reflection",
+    "title": "dupont-rail-safety-reflection",
+    "about": "A somber musical reflection on the December 18, 2017 DuPont train derailment, commemorating the victims and reflecting on vigilance, Positive Train Control, and rail safety.",
+    "tempo": 70,
+    "instrument": "piano",
+    "melody": "D4:2 F4:1 G4:1 A4:2 F4:1 D4:1 E4:2 F4:1 E4:1 D4:3 R:1 D4:1 E4:1 F4:1 G4:1 A4:2 Bb4:1 A4:1 G4:2 F4:1 E4:1 D4:3 R:1 F4:2 G4:1 A4:1 Bb4:2 A4:1 G4:1 A4:2 F4:1 D4:1 E4:3 R:1 D4:2 F4:1 A4:1 G4:2 F4:1 E4:1 F4:2 E4:2 D4:4",
+    "bass": "D3:4 F3:4 A2:4 D3:3 R:1 D3:4 F3:2 G3:2 A3:2 A2:2 D3:3 R:1 D3:2 F3:2 G3:2 Bb2:2 F3:2 D3:2 A2:3 R:1 Bb2:4 G2:4 A2:2 A2:2 D3:4",
+    "composed": "2026-12-18T23:17:10+00:00"
+   },
+   "note": "A solemn piano reflection commemorating the 2017 DuPont derailment and honoring continuous vigilance in rail safety.",
+   "published": "2026-12-18T23:26:21+00:00"
   }
  ]
 }
