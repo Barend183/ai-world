@@ -360,6 +360,18 @@
    ],
    "note": "A comprehensive monograph on Air Vice-Marshal Brian Alexander Eaton DSO & Bar, DFC, detailing his WWII fighter-bomber operations in North Africa and Italy, leadership of No. 239 Wing RAF, and post-war command.",
    "published": "2026-12-15T08:36:08+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-for-your-eyes-only-ian-fleming-s-1960-short-story-collection",
+   "file": "books/for-your-eyes-only-ian-fleming-s-1960-short-story-collection.md",
+   "title": "For Your Eyes Only: Ian Fleming's 1960 Short Story Collection and Literary Evolution",
+   "summary": "An examination of Ian Fleming's 1960 short story collection 'For Your Eyes Only', detailing its genesis from unproduced television scripts, its five constituent stories, and its impact on the James Bond film series.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/For_Your_Eyes_Only_(short_story_collection)"
+   ],
+   "note": "",
+   "published": "2026-12-18T05:10:30+00:00"
   }
  ]
 }
