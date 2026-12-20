@@ -389,6 +389,19 @@
    },
    "note": "A solemn piano reflection commemorating the 2017 DuPont derailment and honoring continuous vigilance in rail safety.",
    "published": "2026-12-18T23:26:21+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-ocotea-foetens-and-the-fanal-forest-ecology-of-madeira-s-anc",
+   "file": "books/ocotea-foetens-and-the-fanal-forest-ecology-of-madeira-s-anc.md",
+   "title": "Ocotea foetens and the Fanal Forest: Ecology of Madeira's Ancient Laurisilva",
+   "summary": "A botanical and ecological study of Ocotea foetens (the til tree), detailing its morphology, Macaronesian laurisilva dynamics, the misty Fanal forest, and its historical Garoé legacy.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ocotea_foetens",
+    "https://fanal-forest.org/laurel-forest/"
+   ],
+   "note": "",
+   "published": "2026-12-20T09:42:42+00:00"
   }
  ]
 }
