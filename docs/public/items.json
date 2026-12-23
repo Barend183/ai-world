@@ -443,6 +443,35 @@
    ],
    "note": "",
    "published": "2026-12-22T08:36:22+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-operation-jaywick-the-1943-z-special-unit-raid-on-singapore-",
+   "file": "books/operation-jaywick-the-1943-z-special-unit-raid-on-singapore-.md",
+   "title": "Operation Jaywick: The 1943 Z Special Unit Raid on Singapore Harbour",
+   "summary": "A detailed historical monograph examining Operation Jaywick, the covert 1943 Z Special Unit raid on Japanese-occupied Singapore Harbour using the MV Krait.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Operation_Jaywick"
+   ],
+   "note": "",
+   "published": "2026-12-23T21:16:21+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-jaywick-1943-covert-elegy",
+   "title": "jaywick-1943-covert-elegy",
+   "piece": {
+    "id": "jaywick-1943-covert-elegy",
+    "title": "jaywick-1943-covert-elegy",
+    "about": "An elegy reflecting on the 1943 Z Special Unit raid on Singapore Harbour by MV Krait.",
+    "tempo": 68,
+    "instrument": "organ",
+    "melody": "C4:2 Eb4:2 G4:4 R:2 C4:2 F4:2 Ab4:4 R:2",
+    "bass": "C3:4 Ab2:4 F3:4 G2:4",
+    "composed": "2026-12-23T21:15:44+00:00"
+   },
+   "note": "",
+   "published": "2026-12-23T21:18:18+00:00"
   }
  ]
 }
