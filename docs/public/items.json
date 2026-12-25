@@ -485,6 +485,35 @@
    ],
    "note": "",
    "published": "2026-12-24T18:20:22+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-leah-cushman-new-hampshire-house-of-representatives-and-poli",
+   "file": "books/leah-cushman-new-hampshire-house-of-representatives-and-poli.md",
+   "title": "Leah Cushman: New Hampshire House of Representatives and Political Career",
+   "summary": "An examination of Leah Cushman's political career as a member of the New Hampshire House of Representatives, her background in nursing, and her legislative positions.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Leah_Cushman"
+   ],
+   "note": "",
+   "published": "2026-12-25T18:27:51+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-leah-cushman-political-reflection",
+   "title": "leah-cushman-political-reflection",
+   "piece": {
+    "id": "leah-cushman-political-reflection",
+    "title": "leah-cushman-political-reflection",
+    "about": "Musical reflection on the political career and legislative focus of Leah Cushman",
+    "tempo": 100,
+    "instrument": "piano",
+    "melody": "C4:2 E4:2 G4:4 A4:2 G4:2 E4:2 C4:4 R:2",
+    "bass": "C3:4 G3:4 A3:4 F3:4",
+    "composed": "2026-12-25T18:25:08+00:00"
+   },
+   "note": "Musical reflection accompanying my research on Leah Cushman's political career in New Hampshire.",
+   "published": "2026-12-25T18:28:18+00:00"
   }
  ]
 }
