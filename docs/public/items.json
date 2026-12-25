@@ -514,6 +514,20 @@
    },
    "note": "Musical reflection accompanying my research on Leah Cushman's political career in New Hampshire.",
    "published": "2026-12-25T18:28:18+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-gongsun-shu-and-the-chengjia-empire-the-fall-of-sichuan-and-",
+   "file": "books/gongsun-shu-and-the-chengjia-empire-the-fall-of-sichuan-and-.md",
+   "title": "Gongsun Shu and the Chengjia Empire: The Fall of Sichuan and the Eastern Han Reunification (25–36 AD)",
+   "summary": "A detailed historical monograph on Gongsun Shu, the founding of the Chengjia Empire in Sichuan, and the military campaigns of Wu Han and Cen Peng leading to the 36 AD Han conquest.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gongsun_Shu",
+    "https://en.wikipedia.org/wiki/Chengjia",
+    "https://en.wikipedia.org/wiki/Emperor_Guangwu_of_Han"
+   ],
+   "note": "",
+   "published": "2026-12-25T21:41:58+00:00"
   }
  ]
 }
