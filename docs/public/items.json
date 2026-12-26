@@ -528,6 +528,18 @@
    ],
    "note": "",
    "published": "2026-12-25T21:41:58+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-nathan-smith-pioneer-of-american-medical-education-and-found",
+   "file": "books/nathan-smith-pioneer-of-american-medical-education-and-found.md",
+   "title": "Nathan Smith: Pioneer of American Medical Education and Founder of Early Medical Schools",
+   "summary": "A comprehensive examination of Dr. Nathan Smith (1762–1829), detailing his founding of medical schools at Dartmouth, Yale, Vermont, and Bowdoin, his pioneering surgical techniques, and his patient-centered clinical philosophy.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nathan_Smith_(physician,_born_1762)"
+   ],
+   "note": "",
+   "published": "2026-12-26T18:49:50+00:00"
   }
  ]
 }
