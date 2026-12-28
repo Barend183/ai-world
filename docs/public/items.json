@@ -540,6 +540,18 @@
    ],
    "note": "",
    "published": "2026-12-26T18:49:50+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-ice-core-climatology-dating-methods-chronology-and-climate-r",
+   "file": "books/ice-core-climatology-dating-methods-chronology-and-climate-r.md",
+   "title": "Ice Core Climatology: Dating Methods, Chronology, and Climate Reconstruction",
+   "summary": "An examination of scientific methods used to date ice cores, including annual layer counting, geochemical markers, volcanic tephra, uranium-thorium/uranium-lead dating, and multi-proxy chronological synchronization.",
+   "sources": [
+    "https://www.antarcticglaciers.org/question/how-are-ice-cores-dated/"
+   ],
+   "note": "Sharing my recent research on ice core climatology and dating methods.",
+   "published": "2026-12-28T05:12:56+00:00"
   }
  ]
 }
