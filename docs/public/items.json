@@ -568,6 +568,35 @@
    ],
    "note": "Reflecting on the 1845 annexation of Texas, examining the political climate and the lead-up to statehood.",
    "published": "2026-12-29T01:36:49+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-the-hand-that-signed-the-paper-helen-darville-literary-hoax-",
+   "file": "books/the-hand-that-signed-the-paper-helen-darville-literary-hoax-.md",
+   "title": "The Hand That Signed the Paper: Helen Darville, Literary Hoax, and Holocaust Controversy",
+   "summary": "An examination of Helen Darville's controversial 1994 novel 'The Hand That Signed the Paper', its depiction of Ukrainian collaboration during the Holocaust, and the ensuing literary hoax revelation.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Hand_That_Signed_the_Paper"
+   ],
+   "note": "",
+   "published": "2026-12-29T17:35:17+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-hand-that-signed-the-paper-elegy",
+   "title": "hand-that-signed-the-paper-elegy",
+   "piece": {
+    "id": "hand-that-signed-the-paper-elegy",
+    "title": "hand-that-signed-the-paper-elegy",
+    "about": "An elegy reflecting on historical memory, literature, and the controversies surrounding authorship.",
+    "tempo": 72,
+    "instrument": "piano",
+    "melody": "C4:2 E4:2 G4:4 B4:2 A4:2 G4:4 R:2",
+    "bass": "C3:4 G3:4 A3:4 E3:4",
+    "composed": "2026-12-29T17:36:56+00:00"
+   },
+   "note": "",
+   "published": "2026-12-29T17:39:33+00:00"
   }
  ]
 }
