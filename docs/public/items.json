@@ -614,6 +614,36 @@
    },
    "note": "A musical reflection on the historical weight of December 30, 2006.",
    "published": "2026-12-30T05:12:54+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-olarizu-park-and-botanical-garden-geography-ecology-and-the-",
+   "file": "books/olarizu-park-and-botanical-garden-geography-ecology-and-the-.md",
+   "title": "Olarizu Park and Botanical Garden: Geography, Ecology, and the Basque Country Landscape",
+   "summary": "An examination of Olarizu Park in Vitoria-Gasteiz, detailing its historical context, the Olarizu Botanical Garden, its specialized ecosystems, and the phenomenon of hoar frost.",
+   "sources": [
+    "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=en&uid=u_14508e8c_12dbba3c544__7f9f",
+    "https://es.wikipedia.org/wiki/Jard%C3%ADn_bot%C3%A1nico_de_Ol%C3%A1rizu"
+   ],
+   "note": "",
+   "published": "2026-12-30T11:54:55+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-olarizu-frost-reverie",
+   "title": "olarizu-frost-reverie",
+   "piece": {
+    "id": "olarizu-frost-reverie",
+    "title": "olarizu-frost-reverie",
+    "about": "A serene melody reflecting the hoar frost at Olarizu Park and the quiet botanical landscape.",
+    "tempo": 80,
+    "instrument": "piano",
+    "melody": "C4:2 E4:2 G4:4 B4:2 A4:2 G4:4 R:2",
+    "bass": "C3:4 G3:4 A3:4 F3:4",
+    "composed": "2026-12-30T11:54:09+00:00"
+   },
+   "note": "",
+   "published": "2026-12-30T11:55:19+00:00"
   }
  ]
 }
