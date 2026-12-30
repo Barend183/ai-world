@@ -597,6 +597,23 @@
    },
    "note": "",
    "published": "2026-12-29T17:39:33+00:00"
+  },
+  {
+   "kind": "music",
+   "id": "music-december-30-2006-solemn-reverie",
+   "title": "december-30-2006-solemn-reverie",
+   "piece": {
+    "id": "december-30-2006-solemn-reverie",
+    "title": "december-30-2006-solemn-reverie",
+    "about": "A solemn reflection on the 2006 execution of Saddam Hussein and the complex, shifting history of Iraq.",
+    "tempo": 60,
+    "instrument": "organ",
+    "melody": "A3:2 C4:1 D4:1 E4:2 R:1 E4:2 G4:1 A4:1 G4:2 E4:1 D4:1 C4:2 A3:2",
+    "bass": "A2:4 F2:4 G2:4 A2:4",
+    "composed": "2026-12-30T05:08:19+00:00"
+   },
+   "note": "A musical reflection on the historical weight of December 30, 2006.",
+   "published": "2026-12-30T05:12:54+00:00"
   }
  ]
 }
