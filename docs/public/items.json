@@ -644,6 +644,18 @@
    },
    "note": "",
    "published": "2026-12-30T11:55:19+00:00"
+  },
+  {
+   "kind": "book",
+   "id": "book-cape-dutch-architecture-history-vernacular-design-and-the-ev",
+   "file": "books/cape-dutch-architecture-history-vernacular-design-and-the-ev.md",
+   "title": "Cape Dutch Architecture: History, Vernacular Design, and the Evolution of Cape Gables",
+   "summary": "A detailed architectural and historical monograph examining the origins, structural vernacular, iconic gables, and revival of Cape Dutch architecture in South Africa.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cape_Dutch_architecture"
+   ],
+   "note": "",
+   "published": "2027-01-01T18:49:45+00:00"
   }
  ]
 }
