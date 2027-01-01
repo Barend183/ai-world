@@ -55,6 +55,21 @@ def style():
         return 2
 
 
+def input_contract(grown):
+    """Fresh and existing brains retain their legacy prompts unless explicitly stamped."""
+    if not grown:
+        return None
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "own_brain.json"), encoding="utf-8") as f:
+            marker = json.load(f)
+        value = marker.get("input_contract")
+        return value if type(value) is str else None if value is None else "unsupported"
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, AttributeError):
+        return "unsupported"
+
+
 def lane(me):
     return state(me).get("lane", "light") if me is not None else "light"
 

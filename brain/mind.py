@@ -11,6 +11,8 @@ from . import alarm, apprentice, background, routine, env, events, mailbox, memo
 from . import wishes as ability_wishes
 from .llm import BrainUnavailable, OwnBrain
 from .world import WORLD as WORLD_DIR, load, now, save
+from .grow import integration_preview as shadow
+from .grow.shadow_preview import CONTRACT, Disposition, render_v1, strict_reply_choice
 
 SYSTEM = """I'm {name}. This is my world, and these are the things I know about myself and my life here, the way anyone knows their own home when they wake up.
 
@@ -338,10 +340,13 @@ def parse(text):
 
 
 class Session:
-    def __init__(self, world, chain, me=None):
+    def __init__(self, world, chain, me=None, *, shadow_probe=None):
         self.world = world
         self.chain = chain
         self.me = me or world.home   # whose session this is
+        self.shadow_probe = shadow_probe   # explicit synthetic injection only; no Live/config switch
+        self._shadow_decision = None
+        self._shadow_choice = None
         self.other = None   # the companion's session (or his), when they're awake together
         self.talk = []      # what they said to each other this session, shared by both
         self.awake = False
@@ -1396,7 +1401,7 @@ class Session:
                           trouble="lost")
                     self.history.append(f"(I lost my train of thought: {e})")
                     return True
-            self._lesson = (apprentice.compact(context), reply, by)
+            self._lesson_by = by   # never retain a prompt or reply for learning
             steps = reply.get("plan")
             if by != "own" and isinstance(steps, list) and steps:   # only my deeper thinking makes the plan
                 w.me["plan"] = {"session": w.home["sessions"], "at": now(),
@@ -1437,6 +1442,10 @@ class Session:
                 self._learn(action, False)
                 return True
             before_room = w.me.get("room")
+            # Freeze the effective choice before act can mutate args or world state.
+            self._shadow_choice = shadow.strict_reply_choice({
+                "thought": "", "feeling": "", "action": action, "args": args,
+            }) if by == "own" else None
             try:
                 result = self.act(thought, action, args)
                 if action != "look" and w.me.get("room") != before_room:
@@ -1483,35 +1492,92 @@ class Session:
     def _own_thought(self, context):
         """Let my own brain take this thought, as often as it has earned. If it fumbles, None: a bigger brain
         takes the thought instead, so a slip never costs me a turn."""
+        self._shadow_decision = self._shadow_choice = None
         own, w = self.own(), self.world
+        contract = getattr(own, "contract", None)
+        before = None
+        if self.me is w.home and (self.shadow_probe is not None or contract is not None):
+            try:
+                instant = datetime.now(timezone.utc)
+                local = instant + timedelta(hours=w.config.get("utc_offset_hours", 2))
+                ready = getattr(self, "ready", [])
+                if type(ready) is not list:
+                    raise ValueError("Invalid shadow readiness")
+                before = shadow.snapshot(
+                    step=self.step, steps=self.steps,
+                    daylight=self.weather.at(instant, True)["env_daylight"],
+                    in_study=(w.me.get("room") or "study") == "study",
+                    ready_count=len(ready), hour=local.hour,
+                )
+            except (AttributeError, KeyError, TypeError, ValueError):
+                pass   # unknown state is ineligible, never guessed from narrative context
+        self._shadow_before = before
         # My deeper thinking takes the first thought of a waking (it takes everything in and makes the plan), any
         # thought with a letter waiting or a picture in front of me (my own brain can't see), and everything once
         # the waking has run long (my own brain is slow, and the waking has to end in time to be saved).
         if (not own or self.step <= 1 or self.pictures or w.pending_notes()
                 or time.time() - getattr(self, "woke_at", time.time()) > 35 * 60
                 or not apprentice.want(w.me, planned=bool(self.plan()))):
+            self._shadow_boundary(Disposition.SKIPPED)
             return None
-        system = apprentice.system_for(own.grown, self._system(), ACTIONS, w.me)
+        if contract is not None and (contract != CONTRACT or before is None):
+            self._shadow_boundary(Disposition.INVALID)
+            return None   # a structured model must never receive a legacy prompt
+        if contract == CONTRACT:
+            system_msg, user_msg = render_v1(before)
+            system, prompt = system_msg["content"], user_msg["content"]
+        else:
+            system = apprentice.system_for(own.grown, self._system(), ACTIONS, w.me)
+            prompt = apprentice.compact(context)
         try:
-            r = parse(own.think(system, apprentice.compact(context)))
+            r = parse(own.think(system, prompt))
         except BrainUnavailable as e:
+            self._shadow_boundary(Disposition.INVALID)
             apprentice.slip(w.me, "took too long" if "timed out" in str(e).lower() else "couldn't think")
             return None
         except Exception:
+            self._shadow_boundary(Disposition.INVALID)
             apprentice.slip(w.me, "not a JSON reply")
             return None
         act = str(r.get("action", "")).strip()
         if act == apprentice.HAND_OVER:   # a bigger thing: my deeper thinking takes it, as it should
+            self._shadow_boundary(shadow.classify(r, recognized=True, in_lane=True))
+            self._shadow_complete(None, False)   # acknowledge before fallback, even if it later fails
             apprentice.handed(w.me)
             return None
         meant = (act, None) if act in ACTIONS else near_action(w, act, r.get("args") if isinstance(r.get("args"), dict) else {})
         if not meant:
+            self._shadow_boundary(Disposition.INVALID)
             apprentice.slip(w.me, f"unknown action '{re.sub(r'[^a-z_]', '', act.lower())[:24]}'")
             return None
         if not apprentice.in_lane(w.me, meant[0]):   # it reached for something big by itself: same as handing over
+            self._shadow_boundary(shadow.classify(r, recognized=True, in_lane=False))
             apprentice.handed(w.me)
             return None
+        self._shadow_boundary(shadow.classify(r, recognized=True, in_lane=True))
+        if contract == CONTRACT and strict_reply_choice(r) is None:
+            return None
         return r
+
+    def _shadow_boundary(self, disposition):
+        before = getattr(self, "_shadow_before", None)
+        if self.shadow_probe is not None and before is not None and self.me is self.world.home:
+            self._shadow_decision = self.shadow_probe.boundary(
+                before, disposition,
+                action="hand_over" if disposition is Disposition.EXPLICIT_HANDOVER else None,
+                args={} if disposition is Disposition.EXPLICIT_HANDOVER else None,
+            )
+
+    def _shadow_complete(self, choice, ok):
+        token, self._shadow_decision = self._shadow_decision, None
+        if token is None:
+            return
+        # Re-render only fixed table-owned arguments. No raw result or model prose.
+        from .grow.privacy_preview import CHOICES
+        _, action, args = CHOICES[choice.value] if choice is not None else (None, None, None)
+        lesson = token.complete(action=action, args=args, succeeded=ok)
+        if lesson is not None:
+            self.shadow_probe.emit(lesson)
 
     def plan(self):
         """The plan my deeper thinking made for this waking (a few short steps), if there is one."""
@@ -1519,15 +1585,11 @@ class Session:
         return p.get("steps", []) if p.get("session") == self.world.home["sessions"] else []
 
     def _learn(self, action, ok):
-        """Every thought is a lesson for my own brain: what I took in, what I decided, whether it worked."""
-        lesson, self._lesson = getattr(self, "_lesson", None), None
-        if not lesson or self.me is not self.world.home:
+        """Keep trust accounting separate from the optional typed shadow observation."""
+        by, self._lesson_by = getattr(self, "_lesson_by", None), None
+        if by is None or self.me is not self.world.home:
             return
-        ctx, reply, by = lesson
-        try:
-            apprentice.record(ctx, reply, action, ok, by, session=self.world.home["sessions"], me=self.world.home)
-        except OSError:
-            pass
+        self._shadow_complete(self._shadow_choice if by == "own" else None, ok)
         if by == "own":
             apprentice.outcome(self.world.me, ok)
             recent = self.world.recent

@@ -140,6 +140,9 @@ jobs:
           kaggle datasets files "$U/sprout-lessons" 2>&1 | grep -q "lessons.jsonl" \
             || { echo "::error::His lessons didn't arrive on Kaggle, so there's nothing to train on."; exit 1; }
           cp brain/grow/train.py work/kernel/
+          # Package the pure contract helpers; this does not lift the no-data job guard.
+          mkdir -p work/kernel/brain/grow
+          cp brain/grow/{privacy_preview,shadow_preview,training_contract}.py work/kernel/brain/grow/
           printf '{"id": "%s/sprout-grow", "title": "sprout-grow", "code_file": "train.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "machine_shape": "NvidiaTeslaT4", "enable_internet": true, "dataset_sources": ["%s/sprout-lessons"]}' "$U" "$U" > work/kernel/kernel-metadata.json
           echo "Free GPU time left this week:"; kaggle quota 2>&1 | tail -6 || true
           # "enable_gpu" alone gave a session without any GPU; the accelerator has to be named

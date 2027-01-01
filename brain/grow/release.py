@@ -38,6 +38,10 @@ def make_marker(candidate_dir, previous_version, run_id, attempt, kernel_version
     # Allowlist provenance: the Git marker does not expose the private Kaggle owner or arbitrary candidate metadata.
     metrics = {key: meta[key] for key in ("lessons", "tested", "same_choice", "epochs", "style")
                if key in meta and type(meta[key]) in (int, float) and 0 <= meta[key] <= 10**9}
+    if "input_contract" in meta:
+        if meta["input_contract"] != "grow-structured-v1":
+            raise ValueError("unsupported model input contract")
+        metrics["input_contract"] = "grow-structured-v1"
     return {
         **metrics, "schema": 1, "version": previous_version + 1, "valid": score,
         "adopted": datetime.now(timezone.utc).date().isoformat(),

@@ -238,6 +238,8 @@ class OwnBrain:
         except Exception as e:
             raise BrainUnavailable("his own brain isn't running here") from e
         self.grown = "sprout" in have and not fresh   # he can choose to think with the plain one it grew from
+        from .apprentice import input_contract
+        self.contract = input_contract(self.grown)
         self.model = "sprout" if self.grown else cfg.get("base", "qwen3:1.7b")
         if self.model not in have:
             raise BrainUnavailable(f"his own brain ({self.model}) isn't downloaded here")
@@ -247,7 +249,7 @@ class OwnBrain:
         body = {"model": self.model, "stream": False, "format": "json",
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
                 "options": {"num_ctx": 8192, "temperature": 0.7}}
-        if not self.grown:   # the plain model muses first unless told not to; his grown one was taught not to
+        if not self.grown or self.contract == "grow-structured-v1":
             body["think"] = False
         try:
             return _request(f"{self.host}/api/chat", body, timeout=240)["message"]["content"]

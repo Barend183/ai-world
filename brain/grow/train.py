@@ -13,6 +13,8 @@ import random
 import re
 import subprocess
 import sys
+from brain.grow.training_contract import dataset_contract, score_reply
+from brain.grow.shadow_preview import CONTRACT
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "peft>=0.13", "sentencepiece", "protobuf"], check=True)
 
@@ -59,6 +61,7 @@ def _split_lessons(examples, seed=7):
 src = glob.glob("/kaggle/input/**/lessons.jsonl", recursive=True)[0]
 with open(src, encoding="utf-8") as lessons:
     examples = [json.loads(line) for line in lessons if line.strip()]
+contract = dataset_contract(examples)
 train, held, unique_train = _split_lessons(examples)
 print(f"{len(train)} training rows ({unique_train} distinct inputs), "
       f"{len(held)} distinct held-out inputs", flush=True)
@@ -123,14 +126,17 @@ for ex in held:
     text = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
     try:
         reply = json.loads(text[text.index("{"): text.rindex("}") + 1])
-        if reply.get("action") in actions and isinstance(reply.get("thought"), str):
-            valid += 1
-            same += reply["action"] == json.loads(ex["messages"][2]["content"]).get("action")
+        legal, exact = score_reply(reply, json.loads(ex["messages"][2]["content"]),
+                                   contract=contract, actions=actions)
+        valid += legal
+        same += exact
     except (ValueError, AttributeError):
         pass
 meta = {"base": BASE, "lessons": len(train), "tested": len(held), "valid": round(valid / len(held), 3),
         "same_choice": round(same / len(held), 3), "epochs": epochs,
         "style": 2 if "hand_over" in actions else 1}   # which way of thinking it was taught (see apprentice.style)
+if contract == CONTRACT:
+    meta.update(input_contract=contract, style=2)
 print("test:", meta, flush=True)
 with open(f"{OUT}/meta.json", "w") as f:   # kept even if the packing below fails
     json.dump(meta, f)
